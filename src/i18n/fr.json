@@ -59,8 +59,10 @@
     "halfDuration": "Durée d'une mi-temps (minutes)"
   },
   "tagConfig": {
-    "hint": "Touchez la pastille pour changer de couleur. Les modifications sont enregistrées automatiquement.",
+    "hint": "Touchez la pastille pour changer de couleur, et les flèches pour changer l'ordre sur l'écran du match. Les modifications sont enregistrées automatiquement.",
     "placeholder": "Tag {{id}}",
+    "moveUp": "Monter {{name}}",
+    "moveDown": "Descendre {{name}}",
     "reset": "Rétablir les tags par défaut"
   },
   "timer": {

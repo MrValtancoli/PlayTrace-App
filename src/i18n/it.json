@@ -59,8 +59,10 @@
     "halfDuration": "Durata di un tempo (minuti)"
   },
   "tagConfig": {
-    "hint": "Tocca il pallino per cambiare colore. Le modifiche vengono salvate automaticamente.",
+    "hint": "Tocca il pallino per cambiare colore e le frecce per cambiare l'ordine nella schermata partita. Le modifiche vengono salvate automaticamente.",
     "placeholder": "Tag {{id}}",
+    "moveUp": "Sposta su {{name}}",
+    "moveDown": "Sposta giù {{name}}",
     "reset": "Ripristina predefiniti"
   },
   "timer": {

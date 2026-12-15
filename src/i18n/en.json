@@ -59,8 +59,10 @@
     "halfDuration": "Half Duration (minutes)"
   },
   "tagConfig": {
-    "hint": "Tap the color dot to change color. Changes are saved automatically.",
+    "hint": "Tap the color dot to change color, and the arrows to change the order on the match screen. Changes are saved automatically.",
     "placeholder": "Tag {{id}}",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
     "reset": "Reset to Defaults"
   },
   "timer": {

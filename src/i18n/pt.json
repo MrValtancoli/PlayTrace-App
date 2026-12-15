@@ -59,8 +59,10 @@
     "halfDuration": "Duração de cada tempo (minutos)"
   },
   "tagConfig": {
-    "hint": "Toque no círculo para mudar a cor. As alterações são salvas automaticamente.",
+    "hint": "Toque no círculo para mudar a cor e nas setas para mudar a ordem na tela da partida. As alterações são salvas automaticamente.",
     "placeholder": "Tag {{id}}",
+    "moveUp": "Mover {{name}} para cima",
+    "moveDown": "Mover {{name}} para baixo",
     "reset": "Restaurar padrões"
   },
   "timer": {

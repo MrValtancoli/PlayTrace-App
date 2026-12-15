@@ -30,6 +30,7 @@ export function TagConfigScreen() {
   const tags = useConfigStore((s) => s.tags);
   const updateTag = useConfigStore((s) => s.updateTag);
   const resetTags = useConfigStore((s) => s.resetTags);
+  const moveTag = useConfigStore((s) => s.moveTag);
   const replaceTags = useConfigStore((s) => s.replaceTags);
 
   const onShare = async () => {
@@ -75,8 +76,34 @@ export function TagConfigScreen() {
     updateTag(tag.id, { color: next });
   };
 
-  const renderItem = ({ item }: { item: TagConfig }) => (
+  // Up/down arrows rather than drag and drop, which is fiddly inside a
+  // scrolling list on a phone (#43). The id shown stays the tag's own.
+  const renderItem = ({ item, index }: { item: TagConfig; index: number }) => (
     <View style={[styles.row, !item.enabled && styles.rowDisabled]}>
+      <View style={styles.arrows}>
+        <Pressable
+          onPress={() => moveTag(item.id, -1)}
+          disabled={index === 0}
+          accessibilityRole="button"
+          accessibilityLabel={t('tagConfig.moveUp', { name: item.name || item.id })}
+          hitSlop={6}
+        >
+          <Text style={[styles.arrow, index === 0 && styles.arrowOff]}>▲</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => moveTag(item.id, 1)}
+          disabled={index === tags.length - 1}
+          accessibilityRole="button"
+          accessibilityLabel={t('tagConfig.moveDown', { name: item.name || item.id })}
+          hitSlop={6}
+        >
+          <Text
+            style={[styles.arrow, index === tags.length - 1 && styles.arrowOff]}
+          >
+            ▼
+          </Text>
+        </Pressable>
+      </View>
       <Text style={styles.id}>{item.id}</Text>
       <Pressable
         style={[styles.colorDot, { backgroundColor: item.color }]}
@@ -166,6 +193,16 @@ const makeStyles = (c: Palette) =>
   },
   rowDisabled: {
     opacity: 0.5,
+  },
+  arrows: {
+    gap: 6,
+  },
+  arrow: {
+    color: c.text,
+    fontSize: 14,
+  },
+  arrowOff: {
+    opacity: 0.2,
   },
   id: {
     color: c.textMuted,

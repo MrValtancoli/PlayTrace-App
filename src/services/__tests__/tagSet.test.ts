@@ -27,11 +27,11 @@ describe('buildTagSet', () => {
     expect(file.tags).toHaveLength(16);
   });
 
-  it('writes only the tag fields, in id order', () => {
+  it('writes only the tag fields, in display order (#43)', () => {
     const shuffled = [...board()].reverse();
     const file = JSON.parse(buildTagSet(shuffled));
     expect(file.tags.map((t: TagConfig) => t.id)).toEqual(
-      Array.from({ length: 16 }, (_, i) => i + 1)
+      Array.from({ length: 16 }, (_, i) => 16 - i)
     );
     expect(Object.keys(file.tags[0]).sort()).toEqual(
       ['color', 'enabled', 'id', 'name']
@@ -92,9 +92,14 @@ describe('parseTagSet', () => {
     expect(parseObject(file)).toEqual({ ok: false, error: 'invalidTags' });
   });
 
-  it('accepts tags listed out of order', () => {
+  it('keeps the file order as the display order (#43)', () => {
     const file = fileObject();
     file.tags.reverse();
-    expect(parseObject(file)).toEqual({ ok: true, tags: board() });
+    expect(parseObject(file)).toEqual({ ok: true, tags: [...board()].reverse() });
+  });
+
+  it('round-trips a reordered board, ids untouched', () => {
+    const reordered = [...board()].reverse();
+    expect(parseTagSet(buildTagSet(reordered))).toEqual({ ok: true, tags: reordered });
   });
 });

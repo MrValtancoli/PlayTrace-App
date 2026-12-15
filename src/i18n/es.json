@@ -59,8 +59,10 @@
     "halfDuration": "Duración de cada parte (minutos)"
   },
   "tagConfig": {
-    "hint": "Toca el punto de color para cambiarlo. Los cambios se guardan automáticamente.",
+    "hint": "Toca el punto de color para cambiarlo y las flechas para cambiar el orden en la pantalla del partido. Los cambios se guardan automáticamente.",
     "placeholder": "Etiqueta {{id}}",
+    "moveUp": "Subir {{name}}",
+    "moveDown": "Bajar {{name}}",
     "reset": "Restablecer valores"
   },
   "timer": {

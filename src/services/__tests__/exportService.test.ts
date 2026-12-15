@@ -87,6 +87,13 @@ describe('buildJSON', () => {
     ]);
   });
 
+  it('lists the tags in id order whatever the display order (#43)', () => {
+    const reordered = JSON.parse(
+      buildJSON({ ...input, tags: [...tags].reverse() })
+    );
+    expect(reordered.configuration.tags).toEqual(root.configuration.tags);
+  });
+
   it('carries injury time for both halves', () => {
     expect(root.configuration.injury_time).toEqual({
       first_half: 3,

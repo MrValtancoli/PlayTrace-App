@@ -5,6 +5,7 @@ import { ThemeMode } from '../constants/theme';
 import { MatchConfig, TagConfig } from '../types';
 import { DEFAULT_MATCH_CONFIG, defaultTags } from '../constants/defaultTags';
 import { deviceLanguage, resolveLanguage } from '../i18n';
+import { moveTag } from '../services/tagOrder';
 import { ClipWindow, DEFAULT_CLIP_WINDOW, clampWindowSeconds } from '../services/xmlExport';
 
 interface ConfigState {
@@ -20,6 +21,8 @@ interface ConfigState {
   setLanguage: (language: string | null) => void;
   setClipWindow: (patch: Partial<ClipWindow>) => void;
   updateTag: (id: number, patch: Partial<Omit<TagConfig, 'id'>>) => void;
+  /** Moves a tag one place in the display order; its id never changes (#43). */
+  moveTag: (id: number, offset: -1 | 1) => void;
   resetTags: () => void;
   /** Replaces the whole board, e.g. with an imported tag set (#34). */
   replaceTags: (tags: TagConfig[]) => void;
@@ -57,6 +60,8 @@ export const useConfigStore = create<ConfigState>()(
         set((s) => ({
           tags: s.tags.map((t) => (t.id === id ? { ...t, ...patch } : t)),
         })),
+
+      moveTag: (id, offset) => set((s) => ({ tags: moveTag(s.tags, id, offset) })),
 
       // The only place a language change reaches the tags: Reset to Defaults
       // restores them in the selected language.

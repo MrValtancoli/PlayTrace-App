@@ -8,6 +8,7 @@ import { exportBaseName, formatMMSS, formatTimestampAbsolute } from './timeForma
 import { measuredDurationSeconds } from './periods';
 import { buildXML, ClipWindow, DEFAULT_CLIP_WINDOW } from './xmlExport';
 import { buildZclClips } from './zclClips';
+import { byId } from './tagOrder';
 
 export type ExportFormat = 'json' | 'csv' | 'xml' | 'zcl';
 
@@ -72,7 +73,8 @@ export function buildJSON(input: ExportInput): string {
       half_duration: matchConfig.halfDuration,
     },
     configuration: {
-      tags: tags
+      // Id order whatever the display order (#43): the order is presentation.
+      tags: byId(tags)
         .filter((t) => t.enabled)
         .map((t) => ({ id: t.id, name: t.name, color: t.color })),
       injury_time: {

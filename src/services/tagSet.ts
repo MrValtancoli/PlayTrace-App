@@ -3,6 +3,7 @@ import * as Sharing from 'expo-sharing';
 import { APP_VERSION } from '../constants/defaultTags';
 import i18n from '../i18n';
 import { TagConfig } from '../types';
+import { byId } from './tagOrder';
 import { exportBaseName } from './timeFormat';
 
 /**
@@ -38,9 +39,8 @@ export function buildTagSet(tags: TagConfig[]): string {
     type: TAG_SET_TYPE,
     version: TAG_SET_VERSION,
     app_version: APP_VERSION,
-    tags: [...tags]
-      .sort((a, b) => a.id - b.id)
-      .map(({ id, name, color, enabled }) => ({ id, name, color, enabled })),
+    // Display order (#43): the array order is the button order.
+    tags: tags.map(({ id, name, color, enabled }) => ({ id, name, color, enabled })),
   };
   return JSON.stringify(file, null, 2);
 }
@@ -91,8 +91,8 @@ export function parseTagSet(text: string): TagSetParseResult {
     if (tag === null) return { ok: false, error: 'invalidTags' };
     tags.push(tag);
   }
-  tags.sort((a, b) => a.id - b.id);
-  const idsOk = tags.every((t, i) => t.id === i + 1);
+  // The file order is the button order (#43); the ids must still be 1–16.
+  const idsOk = byId(tags).every((t, i) => t.id === i + 1);
   if (!idsOk) return { ok: false, error: 'invalidTags' };
 
   return { ok: true, tags };
