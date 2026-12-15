@@ -34,6 +34,7 @@
     },
     "about": "À propos",
     "reportProblem": "Signaler un problème",
+    "ratePlayTrace": "Noter PlayTrace",
     "projectPage": "Page du projet",
     "version": "Version {{version}}",
     "reportIntro": "Décrivez le problème et ce que vous faisiez quand il s'est produit :",

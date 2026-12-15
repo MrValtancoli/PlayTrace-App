@@ -1,4 +1,10 @@
-import { CONTACT_EMAIL, DeviceInfo, problemReportMailto } from '../contact';
+import {
+  CONTACT_EMAIL,
+  DeviceInfo,
+  PLAY_STORE_APP_URL,
+  PLAY_STORE_WEB_URL,
+  problemReportMailto,
+} from '../contact';
 
 const info: DeviceInfo = {
   appVersion: '1.3.0',
@@ -41,5 +47,14 @@ describe('problemReportMailto', () => {
     const url = problemReportMailto(info, 'A & B = C? 100%');
     expect(url).not.toMatch(/[ \n]/);
     expect(parse(url).params.body.startsWith('A & B = C? 100%')).toBe(true);
+  });
+});
+
+describe('Play Store links (#61)', () => {
+  it('point at the published package', () => {
+    expect(PLAY_STORE_APP_URL).toBe('market://details?id=it.zonacalciolab.playtrace');
+    expect(PLAY_STORE_WEB_URL).toBe(
+      'https://play.google.com/store/apps/details?id=it.zonacalciolab.playtrace'
+    );
   });
 });

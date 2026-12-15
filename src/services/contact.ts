@@ -9,6 +9,14 @@ export const CONTACT_EMAIL = 'support@zonacalciolab.it';
 export const PROJECT_URL = 'https://github.com/MrValtancoli/PlayTrace-App';
 export const ZONACALCIOLAB_URL = 'https://www.zonacalciolab.it';
 
+/**
+ * The PlayTrace page on Google Play, for a rating or review (#61): the Play
+ * Store app first, the web listing when that app is not installed.
+ */
+export const PLAY_PACKAGE = 'it.zonacalciolab.playtrace';
+export const PLAY_STORE_APP_URL = `market://details?id=${PLAY_PACKAGE}`;
+export const PLAY_STORE_WEB_URL = `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`;
+
 export interface DeviceInfo {
   appVersion: string;
   os: string;

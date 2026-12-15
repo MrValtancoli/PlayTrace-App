@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import {
   Alert,
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -16,6 +17,8 @@ import { Palette, ThemeMode, useTheme } from '../constants/theme';
 import { LANGUAGES, LanguageCode, resolveLanguage } from '../i18n';
 import {
   CONTACT_EMAIL,
+  PLAY_STORE_APP_URL,
+  PLAY_STORE_WEB_URL,
   PROJECT_URL,
   ZONACALCIOLAB_URL,
   currentDeviceInfo,
@@ -64,6 +67,11 @@ export function HomeScreen({ navigation }: Props) {
 
   const openLink = (url: string) =>
     Linking.openURL(url).catch(() => Alert.alert(t('home.linkFailed'), url));
+
+  // A plain link to the store page, never a prompt (#61). Android only until
+  // PlayTrace has an App Store listing.
+  const rateApp = () =>
+    Linking.openURL(PLAY_STORE_APP_URL).catch(() => openLink(PLAY_STORE_WEB_URL));
 
   return (
     <ScrollView
@@ -187,6 +195,11 @@ export function HomeScreen({ navigation }: Props) {
         <Pressable onPress={reportProblem} accessibilityRole="link" hitSlop={6}>
           <Text style={styles.link}>{t('home.reportProblem')}</Text>
         </Pressable>
+        {Platform.OS === 'android' && (
+          <Pressable onPress={rateApp} accessibilityRole="link" hitSlop={6}>
+            <Text style={styles.link}>{t('home.ratePlayTrace')}</Text>
+          </Pressable>
+        )}
         <Pressable
           onPress={() => openLink(PROJECT_URL)}
           accessibilityRole="link"
