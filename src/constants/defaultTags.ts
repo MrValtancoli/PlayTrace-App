@@ -49,6 +49,7 @@ export function defaultTags(language: LanguageCode): TagConfig[] {
     name: names[String(i + 1)],
     color,
     enabled: true,
+    kind: 'normal' as const,
   }));
 }
 

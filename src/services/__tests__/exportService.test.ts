@@ -82,8 +82,8 @@ describe('buildJSON', () => {
 
   it('exports only enabled tags, without the enabled flag', () => {
     expect(root.configuration.tags).toEqual([
-      { id: 1, name: 'Goal', color: '#00FF00' },
-      { id: 2, name: 'Corner', color: '#1E90FF' },
+      { id: 1, name: 'Goal', color: '#00FF00', kind: 'normal' },
+      { id: 2, name: 'Corner', color: '#1E90FF', kind: 'normal' },
     ]);
   });
 
@@ -143,10 +143,10 @@ describe('buildCSV', () => {
       .slice(1)
       .filter((r) => r.startsWith('tag,'));
 
-  it('starts with the documented 18-column header', () => {
+  it('starts with the documented 19-column header', () => {
     expect(lines[0]).toBe(
       'type,tag_id,tag_name,team,timestamp_absolute,time_period,time_match,' +
-        'time_continuous,competition,date,venue,home_team,away_team,' +
+        'time_continuous,note,competition,date,venue,home_team,away_team,' +
         'half_duration,injury_time_1st,injury_time_2nd,app_version,' +
         'export_timestamp'
     );

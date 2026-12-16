@@ -1,4 +1,5 @@
 import { EventRecord, MatchConfig, TagConfig } from '../types';
+import { eventNote } from './notes';
 import { teamLabel } from './teamSelection';
 
 /**
@@ -91,6 +92,9 @@ export function buildXML(input: XmlInput, window: ClipWindow): string {
         '      </label>'
       );
     }
+    // The note as the instance's free text, as in Sportscode (#49).
+    const note = eventNote(event);
+    if (note !== null) lines.push(`      <free_text>${escapeXml(note)}</free_text>`);
     lines.push('    </instance>');
     return lines.join('\n');
   });

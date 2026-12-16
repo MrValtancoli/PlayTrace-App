@@ -59,11 +59,12 @@
     "halfDuration": "Duração de cada tempo (minutos)"
   },
   "tagConfig": {
-    "hint": "Toque no círculo para mudar a cor e nas setas para mudar a ordem na tela da partida. As alterações são salvas automaticamente.",
+    "hint": "Toque no ponto colorido para mudar a cor, nas setas para mudar a ordem na tela da partida e em ✎ para criar uma tag de nota, que permite escrever uma nota depois de tocá-la. As alterações são salvas automaticamente.",
     "placeholder": "Tag {{id}}",
     "moveUp": "Mover {{name}} para cima",
     "moveDown": "Mover {{name}} para baixo",
-    "reset": "Restaurar padrões"
+    "reset": "Restaurar padrões",
+    "noteTag": "Tag de nota: {{name}}"
   },
   "timer": {
     "phase": {
@@ -184,5 +185,13 @@
     "14": "Interceptação",
     "15": "Corte",
     "16": "Defesa"
+  },
+  "note": {
+    "title": "Nota — {{tag}}",
+    "recordedAt": "Evento registrado em {{time}}. O cronômetro continua.",
+    "placeholder": "Escreva uma nota (opcional)",
+    "save": "Salvar nota",
+    "skip": "Sem nota",
+    "tagA11y": "{{tag}}, tag de nota"
   }
 }

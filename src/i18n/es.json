@@ -59,11 +59,12 @@
     "halfDuration": "Duración de cada parte (minutos)"
   },
   "tagConfig": {
-    "hint": "Toca el punto de color para cambiarlo y las flechas para cambiar el orden en la pantalla del partido. Los cambios se guardan automáticamente.",
+    "hint": "Toca el punto de color para cambiar el color, las flechas para cambiar el orden en la pantalla del partido y ✎ para crear una etiqueta de nota, que permite escribir una nota tras pulsarla. Los cambios se guardan automáticamente.",
     "placeholder": "Etiqueta {{id}}",
     "moveUp": "Subir {{name}}",
     "moveDown": "Bajar {{name}}",
-    "reset": "Restablecer valores"
+    "reset": "Restablecer valores",
+    "noteTag": "Etiqueta de nota: {{name}}"
   },
   "timer": {
     "phase": {
@@ -184,5 +185,13 @@
     "14": "Intercepción",
     "15": "Despeje",
     "16": "Parada"
+  },
+  "note": {
+    "title": "Nota — {{tag}}",
+    "recordedAt": "Evento registrado en {{time}}. El cronómetro sigue corriendo.",
+    "placeholder": "Escribe una nota (opcional)",
+    "save": "Guardar nota",
+    "skip": "Sin nota",
+    "tagA11y": "{{tag}}, etiqueta de nota"
   }
 }

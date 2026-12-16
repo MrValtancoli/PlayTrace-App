@@ -59,11 +59,12 @@
     "halfDuration": "Half Duration (minutes)"
   },
   "tagConfig": {
-    "hint": "Tap the color dot to change color, and the arrows to change the order on the match screen. Changes are saved automatically.",
+    "hint": "Tap the color dot to change color, the arrows to change the order on the match screen, and ✎ to make a note tag, which lets you type a note after pressing it. Changes are saved automatically.",
     "placeholder": "Tag {{id}}",
     "moveUp": "Move {{name}} up",
     "moveDown": "Move {{name}} down",
-    "reset": "Reset to Defaults"
+    "reset": "Reset to Defaults",
+    "noteTag": "Note tag: {{name}}"
   },
   "timer": {
     "phase": {
@@ -184,5 +185,13 @@
     "14": "Interception",
     "15": "Clearance",
     "16": "Save"
+  },
+  "note": {
+    "title": "Note — {{tag}}",
+    "recordedAt": "Event recorded at {{time}}. The timer keeps running.",
+    "placeholder": "Type a note (optional)",
+    "save": "Save note",
+    "skip": "No note",
+    "tagA11y": "{{tag}}, note tag"
   }
 }

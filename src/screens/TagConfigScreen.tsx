@@ -17,6 +17,7 @@ import { KEYBOARD_BEHAVIOR } from '../constants/keyboard';
 import { useTranslation } from 'react-i18next';
 import { Palette, useTheme } from '../constants/theme';
 import { parseTagSet, pickTagSetText, shareTagSet } from '../services/tagSet';
+import { isNoteTag } from '../services/notes';
 import { useConfigStore } from '../store/configStore';
 import { TagConfig } from '../types';
 
@@ -117,6 +118,19 @@ export function TagConfigScreen() {
         placeholder={t('tagConfig.placeholder', { id: item.id })}
         placeholderTextColor={c.textMuted}
       />
+      {/* A note tag opens a text field after recording the event (#49). */}
+      <Pressable
+        onPress={() =>
+          updateTag(item.id, { kind: isNoteTag(item) ? 'normal' : 'note' })
+        }
+        accessibilityRole="switch"
+        accessibilityState={{ checked: isNoteTag(item) }}
+        accessibilityLabel={t('tagConfig.noteTag', { name: item.name || item.id })}
+        hitSlop={6}
+        style={[styles.noteToggle, isNoteTag(item) && styles.noteToggleOn]}
+      >
+        <Text style={[styles.noteIcon, isNoteTag(item) && styles.noteIconOn]}>✎</Text>
+      </Pressable>
       <Switch
         value={item.enabled}
         onValueChange={(enabled) => updateTag(item.id, { enabled })}
@@ -193,6 +207,26 @@ const makeStyles = (c: Palette) =>
   },
   rowDisabled: {
     opacity: 0.5,
+  },
+  noteToggle: {
+    width: 30,
+    height: 30,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: c.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  noteToggleOn: {
+    backgroundColor: c.accent,
+    borderColor: c.accent,
+  },
+  noteIcon: {
+    color: c.textMuted,
+    fontSize: 15,
+  },
+  noteIconOn: {
+    color: c.onAccent,
   },
   arrows: {
     gap: 6,

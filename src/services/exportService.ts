@@ -8,6 +8,7 @@ import { exportBaseName, formatMMSS, formatTimestampAbsolute } from './timeForma
 import { measuredDurationSeconds } from './periods';
 import { buildXML, ClipWindow, DEFAULT_CLIP_WINDOW } from './xmlExport';
 import { buildZclClips } from './zclClips';
+import { eventNote } from './notes';
 import { byId } from './tagOrder';
 
 export type ExportFormat = 'json' | 'csv' | 'xml' | 'zcl';
@@ -39,7 +40,7 @@ export interface ExportInput {
 }
 
 /** The export schema this build writes. Bumped on any contract change. */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 /** Which half an event belongs to, from the documented `1T` / `2T` suffix. */
 export function eventPeriod(e: EventRecord): 1 | 2 {
@@ -76,14 +77,20 @@ export function buildJSON(input: ExportInput): string {
       // Id order whatever the display order (#43): the order is presentation.
       tags: byId(tags)
         .filter((t) => t.enabled)
-        .map((t) => ({ id: t.id, name: t.name, color: t.color })),
+        .map((t) => ({
+          id: t.id,
+          name: t.name,
+          color: t.color,
+          kind: t.kind ?? 'normal',
+        })),
       injury_time: {
         first_half: injuryTime1,
         second_half: injuryTime2,
       },
     },
     periods: input.periods,
-    events,
+    // Every event carries note, null when none was typed (#49).
+    events: events.map((e) => ({ ...e, note: eventNote(e) })),
     metadata: buildMetadata(input),
   };
   return JSON.stringify(root, null, 2);
@@ -126,6 +133,7 @@ export function buildCSV(input: ExportInput): string {
     'time_period',
     'time_match',
     'time_continuous',
+    'note',
     'competition',
     'date',
     'venue',
@@ -161,6 +169,7 @@ export function buildCSV(input: ExportInput): string {
       e.time_period,
       e.time_match,
       e.time_continuous,
+      eventNote(e) ?? '',
       ...trailer,
     ]
       .map(csvEscape)
@@ -176,6 +185,7 @@ export function buildCSV(input: ExportInput): string {
       '',
       p.start_absolute,
       `${p.duration} ${p.period}T`,
+      '',
       '',
       '',
       ...trailer,

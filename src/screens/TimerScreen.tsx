@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { InjuryTimeModal } from '../components/InjuryTimeModal';
+import { NoteModal } from '../components/NoteModal';
 import { StartTimeModal } from '../components/StartTimeModal';
 import { TeamSelector } from '../components/TeamSelector';
 import { TagGrid } from '../components/TagGrid';
@@ -20,6 +21,7 @@ import { Palette, useTheme } from '../constants/theme';
 import { useTimer } from '../hooks/useTimer';
 import { canUndo } from '../services/eventEditing';
 import { suggestedInjuryMinutes } from '../services/injuryTime';
+import { isNoteTag } from '../services/notes';
 import { useConfigStore } from '../store/configStore';
 import { useMatchStore } from '../store/matchStore';
 import { RootStackParamList, TagConfig } from '../types';
@@ -79,10 +81,17 @@ export function TimerScreen({ navigation }: Props) {
   const inPlay = phase === 'first_half' || phase === 'second_half';
   const lastEvent = events.length > 0 ? events[events.length - 1] : null;
 
+  // The event an open note modal writes to (#49).
+  const [noteFor, setNoteFor] = useState<number | null>(null);
+  const setEventNote = useMatchStore((s) => s.setEventNote);
+  const noteEvent = noteFor !== null ? events[noteFor] : undefined;
+
   const onTagPress = (tag: TagConfig) => {
-    logEvent(tag);
+    // Timed now, before any note is typed: a note must not shift the event.
+    const index = logEvent(tag);
     setUndoneLabel(null);
     Vibration.vibrate(40);
+    if (index !== null && isNoteTag(tag)) setNoteFor(index);
   };
 
   const onUndo = () => {
@@ -292,6 +301,16 @@ export function TimerScreen({ navigation }: Props) {
         onCancel={() => setLateStart(null)}
       />
 
+      <NoteModal
+        visible={noteEvent !== undefined}
+        tagName={noteEvent?.tag_name ?? ''}
+        time={noteEvent?.time_match ?? ''}
+        onConfirm={(note) => {
+          if (noteFor !== null) setEventNote(noteFor, note);
+          setNoteFor(null);
+        }}
+        onCancel={() => setNoteFor(null)}
+      />
       <InjuryTimeModal
         visible={injuryModal !== null}
         title={

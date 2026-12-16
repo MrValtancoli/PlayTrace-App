@@ -16,6 +16,7 @@ import {
   rowCounts,
   rowHeight,
 } from '../services/tagGridLayout';
+import { isNoteTag } from '../services/notes';
 import { TagConfig } from '../types';
 
 const GAP = 8;
@@ -75,7 +76,9 @@ export function TagGrid({ tags, disabled, onTagPress }: Props) {
                   disabled={disabled}
                   onPress={() => onTagPress(tag)}
                   accessibilityRole="button"
-                  accessibilityLabel={tag.name}
+                  accessibilityLabel={
+                    isNoteTag(tag) ? t('note.tagA11y', { tag: tag.name }) : tag.name
+                  }
                   style={({ pressed }) => [
                     styles.button,
                     { backgroundColor: tag.color },
@@ -94,6 +97,13 @@ export function TagGrid({ tags, disabled, onTagPress }: Props) {
                   >
                     {tag.name}
                   </Text>
+                  {/* Marks a note tag (#49), outside the label so the label
+                      keeps its size. */}
+                  {isNoteTag(tag) && (
+                    <Text style={styles.noteMark} accessibilityElementsHidden>
+                      ✎
+                    </Text>
+                  )}
                 </Pressable>
               ))}
             </View>
@@ -130,6 +140,14 @@ const makeStyles = (c: Palette) =>
     },
     buttonPressed: {
       transform: [{ scale: 0.95 }],
+      opacity: 0.85,
+    },
+    noteMark: {
+      position: 'absolute',
+      top: 4,
+      right: 7,
+      color: c.textOnTag,
+      fontSize: 13,
       opacity: 0.85,
     },
     label: {

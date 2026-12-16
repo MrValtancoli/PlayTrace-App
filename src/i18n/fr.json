@@ -59,11 +59,12 @@
     "halfDuration": "Durée d'une mi-temps (minutes)"
   },
   "tagConfig": {
-    "hint": "Touchez la pastille pour changer de couleur, et les flèches pour changer l'ordre sur l'écran du match. Les modifications sont enregistrées automatiquement.",
+    "hint": "Touchez la pastille pour changer de couleur, les flèches pour changer l'ordre sur l'écran du match et ✎ pour créer un tag note, qui permet d'écrire une note après l'avoir pressé. Les modifications sont enregistrées automatiquement.",
     "placeholder": "Tag {{id}}",
     "moveUp": "Monter {{name}}",
     "moveDown": "Descendre {{name}}",
-    "reset": "Rétablir les tags par défaut"
+    "reset": "Rétablir les tags par défaut",
+    "noteTag": "Tag note : {{name}}"
   },
   "timer": {
     "phase": {
@@ -184,5 +185,13 @@
     "14": "Interception",
     "15": "Dégagement",
     "16": "Arrêt"
+  },
+  "note": {
+    "title": "Note — {{tag}}",
+    "recordedAt": "Événement enregistré à {{time}}. Le chrono continue.",
+    "placeholder": "Écrivez une note (facultatif)",
+    "save": "Enregistrer la note",
+    "skip": "Pas de note",
+    "tagA11y": "{{tag}}, tag note"
   }
 }

@@ -34,7 +34,7 @@ describe('buildTagSet', () => {
       Array.from({ length: 16 }, (_, i) => 16 - i)
     );
     expect(Object.keys(file.tags[0]).sort()).toEqual(
-      ['color', 'enabled', 'id', 'name']
+      ['color', 'enabled', 'id', 'kind', 'name']
     );
   });
 });

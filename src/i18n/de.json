@@ -59,11 +59,12 @@
     "halfDuration": "Dauer einer Halbzeit (Minuten)"
   },
   "tagConfig": {
-    "hint": "Tippe auf den Farbpunkt, um die Farbe zu ändern, und auf die Pfeile, um die Reihenfolge im Spielbildschirm zu ändern. Änderungen werden automatisch gespeichert.",
+    "hint": "Tippe auf den Farbpunkt, um die Farbe zu ändern, auf die Pfeile, um die Reihenfolge im Spielbildschirm zu ändern, und auf ✎, um einen Notiz-Tag anzulegen, nach dem du eine Notiz schreiben kannst. Änderungen werden automatisch gespeichert.",
     "placeholder": "Tag {{id}}",
     "moveUp": "{{name}} nach oben",
     "moveDown": "{{name}} nach unten",
-    "reset": "Standard wiederherstellen"
+    "reset": "Standard wiederherstellen",
+    "noteTag": "Notiz-Tag: {{name}}"
   },
   "timer": {
     "phase": {
@@ -184,5 +185,13 @@
     "14": "Abgefangener Ball",
     "15": "Klärung",
     "16": "Parade"
+  },
+  "note": {
+    "title": "Notiz — {{tag}}",
+    "recordedAt": "Ereignis bei {{time}} erfasst. Die Uhr läuft weiter.",
+    "placeholder": "Notiz eingeben (optional)",
+    "save": "Notiz speichern",
+    "skip": "Keine Notiz",
+    "tagA11y": "{{tag}}, Notiz-Tag"
   }
 }

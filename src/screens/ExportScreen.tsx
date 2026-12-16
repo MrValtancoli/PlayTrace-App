@@ -133,6 +133,11 @@ export function ExportScreen() {
             continuous: item.time_continuous,
           })}
         </Text>
+        {item.note ? (
+          <Text style={styles.eventNote} numberOfLines={2}>
+            ✎ {item.note}
+          </Text>
+        ) : null}
       </View>
     </Pressable>
   );
@@ -403,6 +408,12 @@ const makeStyles = (c: Palette) =>
     color: c.textMuted,
     fontSize: 12,
     marginTop: 1,
+  },
+  eventNote: {
+    color: c.text,
+    fontSize: 12,
+    fontStyle: 'italic',
+    marginTop: 2,
   },
   empty: {
     color: c.textMuted,

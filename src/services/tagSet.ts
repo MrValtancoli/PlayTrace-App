@@ -40,7 +40,13 @@ export function buildTagSet(tags: TagConfig[]): string {
     version: TAG_SET_VERSION,
     app_version: APP_VERSION,
     // Display order (#43): the array order is the button order.
-    tags: tags.map(({ id, name, color, enabled }) => ({ id, name, color, enabled })),
+    tags: tags.map(({ id, name, color, enabled, kind }) => ({
+      id,
+      name,
+      color,
+      enabled,
+      kind: kind ?? 'normal',
+    })),
   };
   return JSON.stringify(file, null, 2);
 }
@@ -52,12 +58,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 /** One tag as stored in the file, or null when any field is off. */
 function parseTag(value: unknown): TagConfig | null {
   if (!isRecord(value)) return null;
-  const { id, name, color, enabled } = value;
+  const { id, name, color, enabled, kind } = value;
   if (typeof id !== 'number' || !Number.isInteger(id)) return null;
   if (typeof name !== 'string' || name.length > TAG_NAME_MAX) return null;
   if (typeof color !== 'string' || !HEX_COLOR.test(color)) return null;
   if (typeof enabled !== 'boolean') return null;
-  return { id, name, color, enabled };
+  // Optional: files from before #49 have no kind, and read as normal tags.
+  if (kind !== undefined && kind !== 'normal' && kind !== 'note') return null;
+  return { id, name, color, enabled, kind: kind ?? 'normal' };
 }
 
 /**

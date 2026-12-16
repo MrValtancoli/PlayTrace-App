@@ -1,5 +1,6 @@
 import { EventRecord, MatchConfig } from '../types';
 import { eventUids } from './clipUid';
+import { eventNote } from './notes';
 import { ClipWindow, clampWindowSeconds, parseMMSS } from './xmlExport';
 
 /**
@@ -32,6 +33,7 @@ interface ZclClip {
   post: number;
   label: string;
   team?: 'home' | 'away';
+  note?: string;
   extra: { playtrace: { tag_id: number; timestamp_absolute: string } };
 }
 
@@ -102,6 +104,9 @@ export function buildZclClips(
       },
     };
     if (event.team) clip.team = event.team;
+    // The format's own free-text field (#49).
+    const note = eventNote(event);
+    if (note !== null) clip.note = note;
     clips.push(clip);
   });
 

@@ -9,6 +9,7 @@ import {
   formatTimestampAbsolute,
 } from '../services/timeFormat';
 import { canUndo, removeEventAt } from '../services/eventEditing';
+import { cleanNote } from '../services/notes';
 import { startTimestampFor } from '../services/matchStart';
 import {
   selectionAfterTagging,
@@ -70,7 +71,13 @@ interface MatchState {
   /** Removes the event at a position in the list. */
   deleteEvent: (index: number) => void;
   tick: () => void;
-  logEvent: (tag: TagConfig) => void;
+  /**
+   * Records an event for the tag, with its four time references taken now.
+   * Returns its position in the list, or null when nothing was recorded.
+   */
+  logEvent: (tag: TagConfig) => number | null;
+  /** Attaches a note to a recorded event (#49); an empty note clears it. */
+  setEventNote: (index: number, note: string) => void;
 }
 
 /** Elapsed seconds derived from wall-clock timestamps, robust to app restarts. */
@@ -246,7 +253,7 @@ export const useMatchStore = create<MatchState>()(
 
       logEvent: (tag) => {
         const s = get();
-        if (s.phase !== 'first_half' && s.phase !== 'second_half') return;
+        if (s.phase !== 'first_half' && s.phase !== 'second_half') return null;
 
         const halfDuration =
           useConfigStore.getState().matchConfig.halfDuration;
@@ -265,6 +272,7 @@ export const useMatchStore = create<MatchState>()(
             s.period,
             firstHalfSec
           ),
+          note: null,
         };
 
         set({
@@ -272,7 +280,16 @@ export const useMatchStore = create<MatchState>()(
           selectedTeam: selectionAfterTagging(s.selectedTeam, s.teamLocked),
           undoAvailable: true,
         });
+        return s.events.length;
       },
+
+      setEventNote: (index, note) =>
+        set((s) => {
+          if (index < 0 || index >= s.events.length) return {};
+          const events = s.events.slice();
+          events[index] = { ...events[index]!, note: cleanNote(note) };
+          return { events };
+        }),
     }),
     {
       name: 'playtrace-match',

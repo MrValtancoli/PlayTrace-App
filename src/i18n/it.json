@@ -59,11 +59,12 @@
     "halfDuration": "Durata di un tempo (minuti)"
   },
   "tagConfig": {
-    "hint": "Tocca il pallino per cambiare colore e le frecce per cambiare l'ordine nella schermata partita. Le modifiche vengono salvate automaticamente.",
+    "hint": "Tocca il pallino per cambiare colore, le frecce per cambiare l'ordine nella schermata partita e ✎ per creare un tag nota, che dopo la pressione permette di scrivere una nota. Le modifiche vengono salvate automaticamente.",
     "placeholder": "Tag {{id}}",
     "moveUp": "Sposta su {{name}}",
     "moveDown": "Sposta giù {{name}}",
-    "reset": "Ripristina predefiniti"
+    "reset": "Ripristina predefiniti",
+    "noteTag": "Tag nota: {{name}}"
   },
   "timer": {
     "phase": {
@@ -184,5 +185,13 @@
     "14": "Intercetto",
     "15": "Rinvio",
     "16": "Parata"
+  },
+  "note": {
+    "title": "Nota — {{tag}}",
+    "recordedAt": "Evento registrato a {{time}}. Il cronometro continua.",
+    "placeholder": "Scrivi una nota (facoltativa)",
+    "save": "Salva nota",
+    "skip": "Nessuna nota",
+    "tagA11y": "{{tag}}, tag nota"
   }
 }

@@ -7,11 +7,19 @@ export interface MatchConfig {
   halfDuration: number; // minutes per half
 }
 
+/**
+ * What pressing a tag does. A note tag records the event, then offers to
+ * attach free text to it (#49). Boards saved before #49 have no kind: they
+ * read as `normal`.
+ */
+export type TagKind = 'normal' | 'note';
+
 export interface TagConfig {
   id: number; // 1-16
   name: string;
   color: string; // hex
   enabled: boolean;
+  kind?: TagKind;
 }
 
 /** Which side an event is attributed to. Names live in MatchConfig. */
@@ -28,6 +36,11 @@ export interface EventRecord {
   time_period: string; // "23:45 1T" | "45+2 1T"
   time_match: string; // "68:30 (2T)"
   time_continuous: string; // "71:30"
+  /**
+   * Free text typed after pressing a note tag (#49), null when none was
+   * typed. Missing on events recorded before #49; exports write null.
+   */
+  note?: string | null;
 }
 
 /**
