@@ -10,6 +10,7 @@ import {
 } from '../services/timeFormat';
 import { canUndo, removeEventAt } from '../services/eventEditing';
 import { cleanNote } from '../services/notes';
+import { resolveFirstHalfSeconds } from '../services/periods';
 import { startTimestampFor } from '../services/matchStart';
 import {
   selectionAfterTagging,
@@ -95,17 +96,8 @@ function computeElapsed(s: {
   );
 }
 
-/**
- * The 2nd-half base for time_continuous. Falls back to the old nominal figure
- * for matches that were already in progress when firstHalfElapsed was added,
- * so an upgrade mid-match does not produce a wild jump.
- */
-export function resolveFirstHalfSeconds(
-  s: { firstHalfElapsed: number | null; injuryTime1: number },
-  halfDurationMin: number
-): number {
-  return s.firstHalfElapsed ?? (halfDurationMin + s.injuryTime1) * 60;
-}
+// Kept in services so the exports share it (#63); re-exported for callers.
+export { resolveFirstHalfSeconds };
 
 export const useMatchStore = create<MatchState>()(
   persist(

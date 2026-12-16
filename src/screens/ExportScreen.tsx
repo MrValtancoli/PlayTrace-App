@@ -88,6 +88,7 @@ export function ExportScreen() {
           firstHalfElapsed,
           secondHalfElapsed,
           events,
+          secondHalfStarted: phase === 'second_half' || phase === 'ended',
         },
         format,
         useConfigStore.getState().clipWindow

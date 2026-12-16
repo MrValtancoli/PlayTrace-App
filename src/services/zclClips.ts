@@ -1,6 +1,7 @@
 import { EventRecord, MatchConfig } from '../types';
 import { eventUids } from './clipUid';
 import { eventNote } from './notes';
+import { resolveFirstHalfSeconds } from './periods';
 import { ClipWindow, clampWindowSeconds, parseMMSS } from './xmlExport';
 
 /**
@@ -21,6 +22,10 @@ export const ZCL_SOURCE_ID = 'live';
 interface ZclInput {
   matchConfig: MatchConfig;
   events: EventRecord[];
+  /** For the live source's kick-offs (#63); absent, only "1": 0 is written. */
+  firstHalfElapsed?: number | null;
+  injuryTime1?: number;
+  secondHalfStarted?: boolean;
 }
 
 interface ZclClip {
@@ -56,6 +61,28 @@ export function periodSeconds(
   const period = match[2] === '2' ? 2 : 1;
   const t = period === 2 ? total - halfDurationMin * 60 : total;
   return t < 0 ? null : { period, t };
+}
+
+/**
+ * Kick-offs of the live source in a **continuous recording** of the match:
+ * cut at the first second of play, interval removed, halves joined (#63).
+ * The 1st half starts at 0; the 2nd at the 1st half's measured duration, the
+ * same base as `time_continuous`, written once the 2nd half has kicked off.
+ * A tool with such a recording then needs a single offset:
+ * video position = offset + kickoffs[period] + t.
+ */
+export function liveKickoffs(
+  input: Pick<ZclInput, 'firstHalfElapsed' | 'injuryTime1' | 'secondHalfStarted'>,
+  halfDurationMin: number
+): Record<string, number> {
+  const kickoffs: Record<string, number> = { '1': 0 };
+  if (input.secondHalfStarted) {
+    kickoffs['2'] = resolveFirstHalfSeconds(
+      { firstHalfElapsed: input.firstHalfElapsed ?? null, injuryTime1: input.injuryTime1 ?? 0 },
+      halfDurationMin
+    );
+  }
+  return kickoffs;
 }
 
 /** Only non-empty match fields: every field of `match` is optional. */
@@ -115,7 +142,13 @@ export function buildZclClips(
     version: ZCL_VERSION,
     generator: { name: 'PlayTrace', version: appVersion },
     match: matchBlock(matchConfig),
-    sources: [{ id: ZCL_SOURCE_ID, title: 'Live tagging, no video yet' }],
+    sources: [
+      {
+        id: ZCL_SOURCE_ID,
+        title: 'Live tagging, no video yet',
+        kickoffs: liveKickoffs(input, matchConfig.halfDuration),
+      },
+    ],
     clips,
   };
   return JSON.stringify(file, null, 2);

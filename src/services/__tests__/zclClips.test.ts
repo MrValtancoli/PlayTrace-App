@@ -1,6 +1,7 @@
 import Ajv2020 from 'ajv/dist/2020';
 import { EventRecord, MatchConfig } from '../../types';
-import { buildZclClips, periodSeconds } from '../zclClips';
+import { buildZclClips, liveKickoffs, periodSeconds } from '../zclClips';
+import { formatTimeContinuous } from '../timeFormat';
 // The schema and example are pinned copies from
 // https://github.com/ZonaCalcioLab/clip-format (CC BY 4.0, Zona Calcio Lab).
 import schema from './fixtures/zcl-clips-1.schema.json';
@@ -96,7 +97,10 @@ describe('buildZclClips', () => {
     expect(doc.version).toBe(example.version);
     expect(doc.generator).toEqual(example.generator);
     expect(doc.match).toEqual(example.match);
-    expect(doc.sources).toEqual(example.sources);
+    // The live source's kickoffs (#63) are not in the published example yet.
+    expect(doc.sources.map(({ kickoffs, ...rest }: { kickoffs: unknown }) => rest)).toEqual(
+      example.sources
+    );
     expect(strip(doc.clips)).toEqual(strip(example.clips));
     expect(doc.clips[0].extra).toEqual(example.clips[0].extra);
   });
@@ -142,6 +146,49 @@ describe('buildZclClips', () => {
   it('skips events whose time cannot be read', () => {
     const doc = build([event(1, 'Goal', 'broken'), event(2, 'Corner', '05:00 (1T)')]);
     expect(doc.clips).toHaveLength(1);
+    expect(validate(doc)).toBe(true);
+  });
+});
+
+describe('live source kickoffs (#63)', () => {
+  const live = (input: Parameters<typeof liveKickoffs>[0]) =>
+    JSON.parse(
+      buildZclClips({ matchConfig, events: [event(1, 'Goal', '10:00 (1T)')], ...input }, window, '1.4.0')
+    ).sources[0];
+
+  it('writes only the 1st half before the 2nd kicks off', () => {
+    expect(live({ firstHalfElapsed: 2843, secondHalfStarted: false }).kickoffs).toEqual({ '1': 0 });
+    expect(live({}).kickoffs).toEqual({ '1': 0 });
+  });
+
+  it('starts the 2nd half at the measured 1st half, added time included', () => {
+    expect(live({ firstHalfElapsed: 2843, secondHalfStarted: true }).kickoffs).toEqual({
+      '1': 0,
+      '2': 2843,
+    });
+  });
+
+  it('uses the same 2nd-half base as time_continuous', () => {
+    const base = liveKickoffs({ firstHalfElapsed: 2843, secondHalfStarted: true }, 45)['2']!;
+    // 10:00 into the 2nd half
+    expect(formatTimeContinuous(600, 2, base)).toBe('57:23');
+    expect(base + 600).toBe(57 * 60 + 23);
+  });
+
+  it('falls back like time_continuous when the 1st half was not measured', () => {
+    expect(
+      liveKickoffs({ firstHalfElapsed: null, injuryTime1: 2, secondHalfStarted: true }, 45)
+    ).toEqual({ '1': 0, '2': 47 * 60 });
+  });
+
+  it('stays valid against the published schema', () => {
+    const doc = JSON.parse(
+      buildZclClips(
+        { matchConfig, events: [event(1, 'Goal', '67:30 (2T)')], firstHalfElapsed: 2843, secondHalfStarted: true },
+        window,
+        '1.4.0'
+      )
+    );
     expect(validate(doc)).toBe(true);
   });
 });

@@ -37,6 +37,8 @@ export interface ExportInput {
   firstHalfElapsed: number | null;
   secondHalfElapsed: number | null;
   events: EventRecord[];
+  /** Whether the 2nd half has kicked off: zcl-clips writes its kick-off (#63). */
+  secondHalfStarted?: boolean;
 }
 
 /** The export schema this build writes. Bumped on any contract change. */
