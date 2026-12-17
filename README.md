@@ -114,9 +114,9 @@ Planned work is tracked in
 - [x] zcl-clips: continuous-recording kick-offs written on the live source ([#63](https://github.com/MrValtancoli/PlayTrace-App/issues/63))
 - [x] "Rate PlayTrace" link ([#61](https://github.com/MrValtancoli/PlayTrace-App/issues/61))
 - [x] Optimised build checked against the Google Play requirements ([#57](https://github.com/MrValtancoli/PlayTrace-App/issues/57))
-- [ ] iOS validation and TestFlight release ([#24](https://github.com/MrValtancoli/PlayTrace-App/issues/24))
 
 **v1.5**
+- [ ] iOS validation and TestFlight release ([#24](https://github.com/MrValtancoli/PlayTrace-App/issues/24))
 - [ ] XML export for video editors: Premiere, DaVinci Resolve ([#56](https://github.com/MrValtancoli/PlayTrace-App/issues/56))
 
 **v1.6**
