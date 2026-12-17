@@ -3,7 +3,7 @@ import { EventRecord, MatchConfig } from '../../types';
 import { buildZclClips, liveKickoffs, periodSeconds } from '../zclClips';
 import { formatTimeContinuous } from '../timeFormat';
 // The schema and example are pinned copies from
-// https://github.com/ZonaCalcioLab/clip-format (CC BY 4.0, Zona Calcio Lab).
+// https://github.com/ZonaCalcioLab/zcl-clips at 60a319e (CC BY 4.0, Zona Calcio Lab).
 import schema from './fixtures/zcl-clips-1.schema.json';
 import example from './fixtures/zcl-clips-playtrace-live.json';
 
@@ -85,11 +85,23 @@ describe('buildZclClips', () => {
   });
 
   it('matches the published PlayTrace example', () => {
-    const doc = build([
-      event(3, 'Shot', '23:45 (1T)', 'home'),
-      event(4, 'Corner', '47:00 (1T)', 'away'),
-      event(1, 'Goal', '67:30 (2T)', 'home'),
-    ]);
+    // A first half measured at 2843 s (47:23), as in the example's kickoffs.
+    const doc = JSON.parse(
+      buildZclClips(
+        {
+          matchConfig,
+          events: [
+            event(3, 'Shot', '23:45 (1T)', 'home'),
+            event(4, 'Corner', '47:00 (1T)', 'away'),
+            event(1, 'Goal', '67:30 (2T)', 'home'),
+          ],
+          firstHalfElapsed: 2843,
+          secondHalfStarted: true,
+        },
+        window,
+        '1.4.0'
+      )
+    );
     // The example carries extra only on its first clip and no uid; compare the rest.
     const strip = (clips: Record<string, unknown>[]) =>
       clips.map(({ extra, uid, ...rest }) => rest);
@@ -97,10 +109,7 @@ describe('buildZclClips', () => {
     expect(doc.version).toBe(example.version);
     expect(doc.generator).toEqual(example.generator);
     expect(doc.match).toEqual(example.match);
-    // The live source's kickoffs (#63) are not in the published example yet.
-    expect(doc.sources.map(({ kickoffs, ...rest }: { kickoffs: unknown }) => rest)).toEqual(
-      example.sources
-    );
+    expect(doc.sources).toEqual(example.sources);
     expect(strip(doc.clips)).toEqual(strip(example.clips));
     expect(doc.clips[0].extra).toEqual(example.clips[0].extra);
   });

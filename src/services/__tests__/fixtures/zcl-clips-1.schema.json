@@ -3,47 +3,157 @@
   "$id": "https://github.com/ZonaCalcioLab/zcl-clips/schema/zcl-clips-1.schema.json",
   "title": "Zona Calcio Lab clip format, version 1",
   "type": "object",
-  "required": ["format", "version", "sources", "clips"],
+  "required": [
+    "format",
+    "version",
+    "sources",
+    "clips"
+  ],
   "properties": {
-    "format": {"const": "zcl-clips"},
-    "version": {"const": 1},
+    "format": {
+      "const": "zcl-clips"
+    },
+    "version": {
+      "const": 1
+    },
     "generator": {
       "type": "object",
       "properties": {
-        "name": {"type": "string"},
-        "version": {"type": "string"}
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
       }
     },
     "match": {
       "type": "object",
       "properties": {
-        "competition": {"type": "string"},
-        "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-        "venue": {"type": "string"},
-        "home": {"type": "string"},
-        "away": {"type": "string"},
-        "period_duration": {"type": "number", "exclusiveMinimum": 0},
-        "observed": {"enum": ["home", "away"]}
+        "competition": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "venue": {
+          "type": "string"
+        },
+        "home": {
+          "type": "string"
+        },
+        "away": {
+          "type": "string"
+        },
+        "period_duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "observed": {
+          "enum": [
+            "home",
+            "away"
+          ]
+        },
+        "kits": {
+          "type": "object",
+          "properties": {
+            "home": {
+              "$ref": "#/$defs/kit"
+            },
+            "away": {
+              "$ref": "#/$defs/kit"
+            }
+          }
+        }
       }
+    },
+    "overlay": {
+      "$ref": "#/$defs/overlay"
     },
     "sources": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id"],
+        "required": [
+          "id"
+        ],
         "properties": {
-          "id": {"type": "string", "minLength": 1},
-          "uri": {"type": "string", "minLength": 1},
-          "title": {"type": "string"},
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "match": {
+            "$ref": "#/properties/match"
+          },
+          "overlay": {
+            "$ref": "#/$defs/overlay"
+          },
+          "main": {
+            "type": "boolean"
+          },
+          "view": {
+            "enum": [
+              "broadcast",
+              "tactical",
+              "behind_goal",
+              "other"
+            ]
+          },
+          "attack": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            "additionalProperties": {
+              "enum": [
+                "left",
+                "right"
+              ]
+            }
+          },
           "kickoffs": {
             "type": "object",
-            "propertyNames": {"enum": ["1", "2", "3", "4"]},
-            "additionalProperties": {"type": "number", "minimum": 0}
+            "propertyNames": {
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            }
           },
           "ends": {
             "type": "object",
-            "propertyNames": {"enum": ["1", "2", "3", "4"]},
-            "additionalProperties": {"type": "number", "minimum": 0}
+            "propertyNames": {
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            }
           }
         }
       }
@@ -52,37 +162,256 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["source"],
+        "required": [
+          "source"
+        ],
         "properties": {
-          "source": {"type": "string", "minLength": 1},
-          "uid": {"type": "string",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"},
-          "period": {"enum": [1, 2, 3, 4]},
-          "t": {"type": "number", "minimum": 0},
-          "pre": {"type": "number", "minimum": 0},
-          "post": {"type": "number", "minimum": 0},
-          "start": {"type": "number", "minimum": 0},
-          "end": {"type": "number", "minimum": 0},
-          "label": {"type": "string"},
-          "team": {"enum": ["home", "away"]},
-          "name": {"type": "string"},
-          "note": {"type": "string"},
-          "favorite": {"type": "boolean"},
-          "restart": {"enum": ["kick_off", "goal_kick", "throw_in", "free_kick", "corner", "penalty"]},
-          "origin": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uid": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "period": {
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "t": {
+            "type": "number",
+            "minimum": 0
+          },
+          "pre": {
+            "type": "number",
+            "minimum": 0
+          },
+          "post": {
+            "type": "number",
+            "minimum": 0
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0
+          },
+          "label": {
+            "type": "string"
+          },
+          "team": {
+            "enum": [
+              "home",
+              "away"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "caption": {
             "type": "object",
-            "required": ["column", "row"],
+            "required": [
+              "title"
+            ],
             "properties": {
-              "column": {"enum": [1, 2, 3, 4]},
-              "row": {"enum": ["A", "B", "C", "D"]}
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "subtitle": {
+                "type": "string"
+              }
             }
           },
-          "extra": {"type": "object"}
+          "overlay": {
+            "$ref": "#/$defs/overlay"
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "restart": {
+            "enum": [
+              "kick_off",
+              "goal_kick",
+              "throw_in",
+              "free_kick",
+              "corner",
+              "penalty"
+            ]
+          },
+          "origin": {
+            "type": "object",
+            "required": [
+              "column",
+              "row"
+            ],
+            "properties": {
+              "column": {
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "row": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            }
+          },
+          "extra": {
+            "type": "object"
+          }
         },
         "oneOf": [
-          {"required": ["t"], "not": {"anyOf": [{"required": ["start"]}, {"required": ["end"]}]}},
-          {"required": ["start", "end"], "not": {"anyOf": [{"required": ["t"]}, {"required": ["pre"]}, {"required": ["post"]}]}}
+          {
+            "required": [
+              "t"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "start"
+                  ]
+                },
+                {
+                  "required": [
+                    "end"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "required": [
+              "start",
+              "end"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "t"
+                  ]
+                },
+                {
+                  "required": [
+                    "pre"
+                  ]
+                },
+                {
+                  "required": [
+                    "post"
+                  ]
+                }
+              ]
+            }
+          }
         ]
+      }
+    }
+  },
+  "$defs": {
+    "kit": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "colors": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "pattern": {
+          "enum": [
+            "solid",
+            "stripes",
+            "hoops",
+            "halves",
+            "other"
+          ]
+        },
+        "goalkeeper": {
+          "$ref": "#/$defs/kit"
+        }
+      }
+    },
+    "overlay": {
+      "type": "object",
+      "properties": {
+        "logos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/logo"
+          }
+        },
+        "caption_style": {
+          "type": "object",
+          "properties": {
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "required": [
+        "image",
+        "position"
+      ],
+      "properties": {
+        "image": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "position": {
+          "enum": [
+            "top_left",
+            "top_right",
+            "bottom_left",
+            "bottom_right"
+          ]
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
       }
     }
   }

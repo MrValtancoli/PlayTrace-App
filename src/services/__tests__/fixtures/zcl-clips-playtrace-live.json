@@ -11,7 +11,7 @@
     "period_duration": 45
   },
   "sources": [
-    {"id": "live", "title": "Live tagging, no video yet"}
+    {"id": "live", "title": "Live tagging, no video yet", "kickoffs": {"1": 0, "2": 2843}}
   ],
   "clips": [
     {"source": "live", "period": 1, "t": 1425, "pre": 5, "post": 3, "label": "Shot", "team": "home",
