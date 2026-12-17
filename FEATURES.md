@@ -3,12 +3,13 @@
 This document outlines the planned features and development roadmap for
 PlayTrace, providing a clear direction for the project and its contributors.
 
-PlayTrace is built with **React Native** and **Expo** (SDK 57, TypeScript) and
+PlayTrace is built with **React Native** and **Expo** (SDK 58, TypeScript) and
 runs on both iOS and Android.
 
 The core tagging loop is implemented: match setup, tag configuration, the match
 timer with injury time, and JSON/CSV export. Everything marked Done below is in
-the codebase but has not yet been validated on physical devices.
+the codebase and has been checked on Android release builds; iOS is not
+validated yet.
 
 **Status legend:** ✅ Done · 🔄 In Progress · 📅 Planned for a version · 💡 Idea, not scheduled
 
@@ -53,8 +54,8 @@ attribution is an idea not yet scheduled ([#33](https://github.com/MrValtancoli/
 | **Player Tagging** | 💡 Idea ([#33](https://github.com/MrValtancoli/PlayTrace-App/issues/33)) | Associating events with specific jersey numbers or player names. | High |
 | **Team Assignment** | ✅ Done ([#32](https://github.com/MrValtancoli/PlayTrace-App/issues/32)) | Optional home/away attribution with a lockable selector; exported as `team`. | High |
 | **Undo and Delete** | ✅ Done ([#41](https://github.com/MrValtancoli/PlayTrace-App/issues/41)) | Undo the last event during play, and delete any event from the export list with a confirmation. | High |
-| **Note Tags** | 📅 v1.4 ([#49](https://github.com/MrValtancoli/PlayTrace-App/issues/49)) | A tag that can carry a free-text note, typed in a modal after the event is recorded. | Medium |
-| **Reorder Tags** | 📅 v1.4 ([#43](https://github.com/MrValtancoli/PlayTrace-App/issues/43)) | Change the order of the tag buttons in the grid. | Medium |
+| **Note Tags** | ✅ Done ([#49](https://github.com/MrValtancoli/PlayTrace-App/issues/49)) | A tag marked ✎ opens a field for a note of up to 280 characters after the event is recorded; the note goes into every export. | Medium |
+| **Reorder Tags** | ✅ Done ([#43](https://github.com/MrValtancoli/PlayTrace-App/issues/43)) | Arrows in Tag Configuration change the order of the tag buttons on the match screen. | Medium |
 | **Pitch Zoning** | 💡 Idea ([#44](https://github.com/MrValtancoli/PlayTrace-App/issues/44)) | Selection of the pitch area where the action occurred. | Medium |
 
 ## 📤 Data & Export
@@ -65,6 +66,7 @@ attribution is an idea not yet scheduled ([#33](https://github.com/MrValtancoli/
 | --- | --- | --- | --- |
 | **JSON/CSV Export** | ✅ Done | Data export for advanced analysis in Python, R, or Excel. | High |
 | **XML Export** | ✅ Done ([#40](https://github.com/MrValtancoli/PlayTrace-App/issues/40)) | Sportscode-style timeline for Once, Hudl Sportscode, Nacsport, LongoMatch: each event becomes a clip around its `time_continuous`, with seconds before and after set at export time. Verified by importing into Once Sport Analyser. | High |
+| **ZCL Export** | ✅ Done ([#60](https://github.com/MrValtancoli/PlayTrace-App/issues/60), [#63](https://github.com/MrValtancoli/PlayTrace-App/issues/63)) | The [zcl-clips](https://github.com/ZonaCalcioLab/zcl-clips) format for the Zona Calcio Lab tools (ClipTrimmer, MatchRazor, ZclClipViewer, FootballDataHub): period time, a stable uid per clip, and the kick-offs of a continuous recording. Validated against the format's JSON Schema. | High |
 | **Match Configuration** | ✅ Done | Management of metadata: teams, date, competition, and venue. | Medium |
 | **Offline Engine** | ✅ Done | Full functionality without requiring an internet connection. | High |
 | **Local Persistence** | ✅ Done | Match state survives app restarts and backgrounding. | High |
@@ -81,10 +83,10 @@ attribution is an idea not yet scheduled ([#33](https://github.com/MrValtancoli/
 | **Contact and Links** | ✅ Done ([#54](https://github.com/MrValtancoli/PlayTrace-App/issues/54)) | "Report a problem" opens the mail app with a message to support@zonacalciolab.it, pre-filled with app version, Android version and device model; links to the GitHub project and zonacalciolab.it. No network call from the app. | Medium |
 | **Input Validation** | 📅 Planned | Formal checks on input data to prevent errors in reports. | Low |
 | **Mobile-First UI** | ✅ Done | Modern interface optimized for quick thumb-use on mobile devices. | Medium |
-| **Device Rotation** | 📅 v1.4 ([#35](https://github.com/MrValtancoli/PlayTrace-App/issues/35)) | Support landscape and auto-rotation, for tablets and for phones held sideways. The app is currently locked to portrait. Requires reworking the 4-column tag grid and the timer layout, not just unlocking the orientation. | High |
-| **iOS Support Validation** | 🔄 In Progress | Verify layout, share sheet, and timing behavior on iOS devices. The codebase already builds for iOS; what is missing is validation on real hardware. | High |
-| **Optimised Release Build** | ✅ Done ([#52](https://github.com/MrValtancoli/PlayTrace-App/issues/52)) | Enable R8 and resource shrinking in Android release builds, for a smaller app and faster start-up. Needs a full check on a release build before production. | Medium |
-| **Automated Tests** | ✅ Done | Jest suite covering the four time references and the JSON, CSV and XML exports, the tag set file and the translations, run with `npm test`. | High |
+| **Device Rotation** | 📅 v1.6 ([#35](https://github.com/MrValtancoli/PlayTrace-App/issues/35)) | Support landscape and auto-rotation, for tablets and for phones held sideways. The app is currently locked to portrait. Requires reworking the 4-column tag grid and the timer layout, not just unlocking the orientation. | High |
+| **iOS Support Validation** | 🔄 In Progress ([#24](https://github.com/MrValtancoli/PlayTrace-App/issues/24)) | Verify layout, share sheet, and timing behavior on iOS devices. The codebase already builds for iOS; what is missing is validation on real hardware. | High |
+| **Optimised Release Build** | ✅ Done ([#52](https://github.com/MrValtancoli/PlayTrace-App/issues/52)) | R8 full mode with optimisation and resource shrinking in Android release builds, for a smaller app and faster start-up; checked against the Google Play requirements ([#57](https://github.com/MrValtancoli/PlayTrace-App/issues/57)). | Medium |
+| **Automated Tests** | ✅ Done | Jest suite covering the four time references, the JSON, CSV, XML and ZCL exports, notes, the tag set file and the translations, run with `npm test`. | High |
 
 ---
 
@@ -93,7 +95,7 @@ attribution is an idea not yet scheduled ([#33](https://github.com/MrValtancoli/
 To start working on any of these features:
 1. Review the [Contributing Guide](CONTRIBUTING.md).
 2. Check for existing issues in the [Project Board](https://github.com/MrValtancoli/PlayTrace-App/projects).
-3. Set up the environment: Node.js LTS (>= 20.19.4), then `npm ci` and `npx expo start`.
+3. Set up the environment: Node.js 22.13+ or 24.3+, then `npm ci` and `npx expo start`.
 
 The export field names follow the published PlayTrace export specification and
 must not be renamed — downstream analysis scripts depend on them.
